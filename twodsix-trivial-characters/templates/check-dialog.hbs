@@ -1,0 +1,29 @@
+<div class="form-group">
+  <label for="trivial-aoc-{{uid}}">{{localize "TRIVIAL.rolls.aoc"}}</label>
+  <div class="form-fields">
+    <select name="aoc" id="trivial-aoc-{{uid}}">
+      <option value="">{{localize "TRIVIAL.rolls.noAoc"}}</option>
+      {{#each areas}}
+        <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+</div>
+<p class="hint trivial-check-scope" hidden></p>
+<div class="form-group">
+  <label for="trivial-difficulty-{{uid}}">{{localize "TRIVIAL.rolls.difficulty"}}</label>
+  <div class="form-fields">
+    <select name="difficulty" id="trivial-difficulty-{{uid}}">
+      {{#each difficulties}}
+        <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+</div>
+<div class="form-group">
+  <label for="trivial-situational-{{uid}}">{{localize "TRIVIAL.rolls.situation"}}</label>
+  <div class="form-fields">
+    <input id="trivial-situational-{{uid}}" type="number" name="situational" step="1" value="0" required>
+  </div>
+</div>
+<p class="trivial-check-preview" aria-live="polite"></p>

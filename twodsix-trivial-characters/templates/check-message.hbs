@@ -1,0 +1,12 @@
+<section class="trivial-check-message">
+  <h4>{{title}}</h4>
+  {{#if aoc}}
+    <p>{{aoc}} <strong>{{aocDm}}</strong></p>
+  {{else}}
+    <p>{{localize "TRIVIAL.rolls.noAoc"}}</p>
+  {{/if}}
+  <p>{{localize "TRIVIAL.rolls.situation"}} {{situationalDm}}</p>
+  <p>{{difficulty}}{{#if difficultyDm}} ({{difficultyDm}}){{/if}} · {{localize "TRIVIAL.rolls.target"}} {{target}}+</p>
+  {{{rollHTML}}}
+  <p><strong>{{#if success}}{{localize "TRIVIAL.rolls.success"}}{{else}}{{localize "TRIVIAL.rolls.failure"}}{{/if}}</strong> · {{localize "TRIVIAL.rolls.effect"}} {{effect}}</p>
+</section>

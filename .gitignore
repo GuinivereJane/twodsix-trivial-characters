@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+twodsix-trivial-characters/packs/.build-*/
+twodsix-trivial-characters/packs/.build-lock/

@@ -1,0 +1,16 @@
+{{#each fields}}
+  <div class="form-group">
+    <label for="tc-edit-{{../uid}}-{{name}}">{{label}}</label>
+    <div class="form-fields">
+      {{#if multiline}}
+        <textarea id="tc-edit-{{../uid}}-{{name}}" name="{{name}}" rows="3">{{value}}</textarea>
+      {{else}}
+        {{#if number}}
+          <input id="tc-edit-{{../uid}}-{{name}}" name="{{name}}" type="number" step="1" min="{{min}}" {{#if max}}max="{{max}}"{{/if}} value="{{value}}" {{#if required}}required{{/if}}>
+        {{else}}
+          <input id="tc-edit-{{../uid}}-{{name}}" name="{{name}}" type="text" value="{{value}}" {{#if required}}required{{/if}}>
+        {{/if}}
+      {{/if}}
+    </div>
+  </div>
+{{/each}}

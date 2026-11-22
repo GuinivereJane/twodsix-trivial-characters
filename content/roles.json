@@ -1,0 +1,643 @@
+{
+  "folders": {
+    "shipboard": "Shipboard",
+    "starport": "Starport",
+    "military": "Military",
+    "law-and-rescue": "Law and Rescue",
+    "street": "Street",
+    "trade-and-service": "Trade and Service"
+  },
+  "roles": [
+    {
+      "folder": "shipboard",
+      "key": "spacer",
+      "role": "Spacer",
+      "characteristics": [
+        8,
+        7,
+        8
+      ],
+      "primary": {
+        "label": "Deck operations",
+        "scope": "Lines, cargo restraints, and routine work in a suit."
+      },
+      "icon": "seafarer-personal.svg",
+      "gear": [
+        "work-suit",
+        "tether",
+        "handlamp"
+      ],
+      "versions": [
+        {
+          "title": "Deck Rating",
+          "cue": "Two nearly identical cargo seals have left the rating unsure which container to strap down."
+        },
+        {
+          "title": "Watch Hand",
+          "cue": "The watch hand wants an extra pair of hands to inspect a restraint that keeps slipping during shift change."
+        },
+        {
+          "title": "Bosun",
+          "cue": "The bosun has one spare berth for cargo and needs a crew to move a stranded relief shipment before departure."
+        }
+      ]
+    },
+    {
+      "folder": "shipboard",
+      "key": "shuttle-pilot",
+      "role": "Shuttle Pilot",
+      "characteristics": [
+        6,
+        9,
+        7
+      ],
+      "primary": {
+        "label": "Shuttle piloting",
+        "scope": "Docking, port approaches, and local traffic procedures."
+      },
+      "icon": "plane-pilot.svg",
+      "gear": [
+        "flight-suit",
+        "route-tablet"
+      ],
+      "versions": [
+        {
+          "title": "Relief Pilot",
+          "cue": "The relief pilot asks a traveller to verify a bay number that differs between the booking and the tower message."
+        },
+        {
+          "title": "Line Pilot",
+          "cue": "The line pilot needs the last passenger aboard before a newly assigned approach window closes."
+        },
+        {
+          "title": "Check Pilot",
+          "cue": "The check pilot is briefing a replacement crew when the tower changes the local holding pattern mid-sentence."
+        }
+      ]
+    },
+    {
+      "folder": "shipboard",
+      "key": "ship-engineer",
+      "role": "Ship Engineer",
+      "characteristics": [
+        7,
+        8,
+        8
+      ],
+      "primary": {
+        "label": "Drive-room work",
+        "scope": "Fault isolation, maintenance, and shipboard power."
+      },
+      "icon": "engineering.svg",
+      "gear": [
+        "tool-roll",
+        "diagnostic-meter"
+      ],
+      "versions": [
+        {
+          "title": "Engine Hand",
+          "cue": "The engine hand wants a second opinion on why two supposedly interchangeable parts carry different serial prefixes."
+        },
+        {
+          "title": "Drive Technician",
+          "cue": "The technician needs the ship quiet for one minute to isolate a rattle that only appears under load."
+        },
+        {
+          "title": "Watch Engineer",
+          "cue": "The watch engineer asks the crew to choose between a slower departure and a repair that needs a second qualified hand."
+        }
+      ]
+    },
+    {
+      "folder": "starport",
+      "key": "cargo-handler",
+      "role": "Cargo Handler",
+      "characteristics": [
+        9,
+        7,
+        8
+      ],
+      "primary": {
+        "label": "Freight handling",
+        "scope": "Cargo balance, lift work, and damaged consignments."
+      },
+      "icon": "forklift.svg",
+      "gear": [
+        "gloves",
+        "scanner",
+        "cargo-straps"
+      ],
+      "versions": [
+        {
+          "title": "Loader",
+          "cue": "The loader is holding a pallet because the weight on its outer label differs from the weighbridge reading."
+        },
+        {
+          "title": "Sling Operator",
+          "cue": "The sling operator has a crane slot and needs someone to identify the correct crate before the queue moves again."
+        },
+        {
+          "title": "Loadmaster",
+          "cue": "The loadmaster must repack a full bay around a late shipment that will spoil if it stays on the apron."
+        }
+      ]
+    },
+    {
+      "folder": "starport",
+      "key": "traffic-controller",
+      "role": "Traffic Controller",
+      "characteristics": [
+        6,
+        8,
+        7
+      ],
+      "primary": {
+        "label": "Traffic control",
+        "scope": "Assigning berths, sequencing arrivals, and coordinating emergencies."
+      },
+      "icon": "electronics-sensors.svg",
+      "gear": [
+        "headset",
+        "traffic-slate"
+      ],
+      "versions": [
+        {
+          "title": "Tower Assistant",
+          "cue": "The assistant asks which of two ships with similar call signs just requested a berth change."
+        },
+        {
+          "title": "Approach Controller",
+          "cue": "The controller needs one inbound crew to accept a longer approach so an ambulance shuttle can land first."
+        },
+        {
+          "title": "Watch Supervisor",
+          "cue": "The supervisor has to redirect a full arrival queue while ground crews clear a closed landing pad."
+        }
+      ]
+    },
+    {
+      "folder": "starport",
+      "key": "customs-examiner",
+      "role": "Customs Examiner",
+      "characteristics": [
+        7,
+        7,
+        7
+      ],
+      "primary": {
+        "label": "Customs examination",
+        "scope": "Manifests, declarations, and port clearances."
+      },
+      "icon": "passport.svg",
+      "gear": [
+        "seal-reader",
+        "inspection-tags"
+      ],
+      "versions": [
+        {
+          "title": "Inspection Aide",
+          "cue": "The aide asks for a legible copy of a declaration whose last line is cut off."
+        },
+        {
+          "title": "Cargo Examiner",
+          "cue": "The examiner wants a crewmember present while a damaged freight seal is replaced."
+        },
+        {
+          "title": "Senior Examiner",
+          "cue": "The senior examiner needs someone to reconcile two conflicting releases before either warehouse claims the cargo."
+        }
+      ]
+    },
+    {
+      "folder": "military",
+      "key": "infantry-trooper",
+      "role": "Infantry Trooper",
+      "characteristics": [
+        8,
+        8,
+        9
+      ],
+      "primary": {
+        "label": "Field soldiering",
+        "scope": "Routine patrols, personal combat, and unit fieldcraft."
+      },
+      "icon": "static-guard.svg",
+      "gear": [
+        "service-rifle",
+        "service-vest",
+        "comm"
+      ],
+      "versions": [
+        {
+          "title": "Rifle Recruit",
+          "cue": "The recruit is keeping an access gate closed until someone can name the duty officer on the shift roster."
+        },
+        {
+          "title": "Section Regular",
+          "cue": "The trooper wants the crew to identify which vehicle is blocking the section’s relief transport."
+        },
+        {
+          "title": "Section Leader",
+          "cue": "The section leader asks the crew to move civilians out of a berth needed for an incoming evacuation lift."
+        }
+      ]
+    },
+    {
+      "folder": "military",
+      "key": "naval-rating",
+      "role": "Naval Rating",
+      "characteristics": [
+        8,
+        8,
+        8
+      ],
+      "primary": {
+        "label": "Shipboard security",
+        "scope": "Guard duties, escorted movement, and boarding checks."
+      },
+      "icon": "security-card.svg",
+      "gear": [
+        "sidearm",
+        "service-vest",
+        "suit-radio"
+      ],
+      "versions": [
+        {
+          "title": "Ship Guard",
+          "cue": "The guard is trying to match a visitor’s borrowed suit to the equipment log."
+        },
+        {
+          "title": "Duty Corporal",
+          "cue": "The corporal needs the crew to account for a compartment that appears twice on the visitor route."
+        },
+        {
+          "title": "Watch Chief",
+          "cue": "The watch chief is holding a routine inspection until the harbour office confirms who has custody of a sealed bay."
+        }
+      ],
+      "secondary": {
+        "key": "boarding-inspections",
+        "label": "Boarding inspections",
+        "scope": "Vessel papers, seal logs, and inspection records.",
+        "dms": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "folder": "military",
+      "key": "field-medic",
+      "role": "Field Medic",
+      "characteristics": [
+        7,
+        8,
+        8
+      ],
+      "primary": {
+        "label": "Field medicine",
+        "scope": "Triage, casualties, and evacuation decisions."
+      },
+      "icon": "medic.svg",
+      "gear": [
+        "field-medical-bag",
+        "helmet",
+        "comm"
+      ],
+      "versions": [
+        {
+          "title": "Aid Station Orderly",
+          "cue": "The orderly needs volunteers to locate an empty stretcher while the aid station is still receiving patients."
+        },
+        {
+          "title": "Field Medic",
+          "cue": "The medic has a patient ready for transport and must find which shuttle can take a stretcher."
+        },
+        {
+          "title": "Senior Field Medic",
+          "cue": "The senior medic is negotiating a transfer plan while two stations report conflicting bed availability."
+        }
+      ],
+      "secondary": {
+        "key": "field-soldiering",
+        "label": "Field soldiering",
+        "scope": "Routine movement and survival alongside a field unit.",
+        "dms": [
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "folder": "law-and-rescue",
+      "key": "port-constable",
+      "role": "Port Constable",
+      "characteristics": [
+        8,
+        7,
+        8
+      ],
+      "primary": {
+        "label": "Port policing",
+        "scope": "Crowd incidents, witness interviews, and restraint."
+      },
+      "icon": "handcuffs.svg",
+      "gear": [
+        "baton",
+        "light-vest",
+        "comm"
+      ],
+      "versions": [
+        {
+          "title": "Probationer",
+          "cue": "The constable is trying to return an unattended bag while its owner’s passengers board."
+        },
+        {
+          "title": "Patrol Constable",
+          "cue": "The constable asks the crew to clarify who was in a loading lane when a cart damaged a storefront."
+        },
+        {
+          "title": "Duty Sergeant",
+          "cue": "The sergeant wants witnesses to help settle a standoff between two loading crews before their shifts end."
+        }
+      ]
+    },
+    {
+      "folder": "law-and-rescue",
+      "key": "rescue-technician",
+      "role": "Rescue Technician",
+      "characteristics": [
+        8,
+        8,
+        9
+      ],
+      "primary": {
+        "label": "Rescue operations",
+        "scope": "Suit recovery, casualty extraction, and scene coordination."
+      },
+      "icon": "health-increase.svg",
+      "gear": [
+        "rescue-harness",
+        "emergency-suit",
+        "beacon"
+      ],
+      "versions": [
+        {
+          "title": "Rescue Hand",
+          "cue": "The rescue hand is tracing a beacon that may belong to a discarded suit rather than a missing worker."
+        },
+        {
+          "title": "Rescue Technician",
+          "cue": "The technician asks a ship crew to identify the nearest service hatch to a jammed lift."
+        },
+        {
+          "title": "Rescue Chief",
+          "cue": "The chief needs an accurate count of workers on a damaged catwalk before committing the last rescue team."
+        }
+      ]
+    },
+    {
+      "folder": "law-and-rescue",
+      "key": "clinic-medic",
+      "role": "Clinic Medic",
+      "characteristics": [
+        6,
+        8,
+        7
+      ],
+      "primary": {
+        "label": "Outpatient care",
+        "scope": "Intake, routine treatment, and recognising serious cases."
+      },
+      "icon": "doctor-face.svg",
+      "gear": [
+        "clinic-bag",
+        "patient-slate"
+      ],
+      "versions": [
+        {
+          "title": "Clinic Aide",
+          "cue": "The clinic aide asks a patient to help correct a record that has been filed under the dock supervisor’s name."
+        },
+        {
+          "title": "Duty Medic",
+          "cue": "The duty medic needs a crewmate to describe when a passenger’s symptoms first appeared."
+        },
+        {
+          "title": "Shift Supervisor",
+          "cue": "The supervisor is trying to keep the walk-in clinic open while a ship requests all of its remaining appointment slots."
+        }
+      ]
+    },
+    {
+      "folder": "street",
+      "key": "ganger",
+      "role": "Ganger",
+      "characteristics": [
+        8,
+        8,
+        7
+      ],
+      "primary": {
+        "label": "Gang life",
+        "scope": "Local turf, intimidation, and street fights."
+      },
+      "icon": "hooded-figure.svg",
+      "gear": [
+        "hand-comm",
+        "heavy-club"
+      ],
+      "versions": [
+        {
+          "title": "Corner Lookout",
+          "cue": "The lookout wants to know why a familiar courier has missed the usual handoff."
+        },
+        {
+          "title": "Crew Muscle",
+          "cue": "The ganger blocks a stairwell while two neighbours argue over who can use the loading ramp."
+        },
+        {
+          "title": "Block Lieutenant",
+          "cue": "The lieutenant wants a neutral witness when rival crews divide the fees from a shared night market."
+        }
+      ]
+    },
+    {
+      "folder": "street",
+      "key": "courier",
+      "role": "Courier",
+      "characteristics": [
+        7,
+        9,
+        8
+      ],
+      "primary": {
+        "label": "Street deliveries",
+        "scope": "Routes, handoffs, and finding reliable messengers."
+      },
+      "icon": "delivery-drone.svg",
+      "gear": [
+        "courier-bag",
+        "scuffed-comm"
+      ],
+      "versions": [
+        {
+          "title": "Block Runner",
+          "cue": "The runner needs to find a recipient whose stall has moved since the address was written."
+        },
+        {
+          "title": "District Courier",
+          "cue": "The courier asks for a witness to a handoff when neither party trusts the time on the receipt."
+        },
+        {
+          "title": "Route Captain",
+          "cue": "The route captain is reassigning the last three deliveries after the pedestrian bridge closes."
+        }
+      ]
+    },
+    {
+      "folder": "street",
+      "key": "fence",
+      "role": "Fence",
+      "characteristics": [
+        6,
+        7,
+        7
+      ],
+      "primary": {
+        "label": "Illicit resale",
+        "scope": "Valuing suspect goods, local contacts, and arranging a sale."
+      },
+      "icon": "shop.svg",
+      "gear": [
+        "pocket-scale",
+        "stock-ledger"
+      ],
+      "versions": [
+        {
+          "title": "Shop Assistant",
+          "cue": "The assistant wants a customer to explain why a secondhand scanner still carries a bonded-warehouse label."
+        },
+        {
+          "title": "Backroom Buyer",
+          "cue": "The buyer is waiting for a seller to identify the owner of a crate before naming a price."
+        },
+        {
+          "title": "Market Fixer",
+          "cue": "The fixer wants two suppliers to resolve conflicting ownership claims before the night market opens."
+        }
+      ]
+    },
+    {
+      "folder": "trade-and-service",
+      "key": "port-broker",
+      "role": "Port Broker",
+      "characteristics": [
+        6,
+        7,
+        7
+      ],
+      "primary": {
+        "label": "Cargo brokerage",
+        "scope": "Valuation, sale terms, and trade documentation."
+      },
+      "icon": "Broker.svg",
+      "gear": [
+        "market-slate",
+        "freight-listings"
+      ],
+      "versions": [
+        {
+          "title": "Brokerage Clerk",
+          "cue": "The clerk needs one more signature before an option on a half-empty container expires."
+        },
+        {
+          "title": "Cargo Broker",
+          "cue": "The broker is disputing who pays for a consignment that spoiled between the bonded store and a ship."
+        },
+        {
+          "title": "Exchange Broker",
+          "cue": "The broker wants two rival merchants to split the cost of a return leg nobody has booked."
+        }
+      ],
+      "secondary": {
+        "key": "port-administration",
+        "label": "Port administration",
+        "scope": "Berth paperwork, local office procedures, and interdepartmental referrals.",
+        "dms": [
+          null,
+          null,
+          1
+        ]
+      }
+    },
+    {
+      "folder": "trade-and-service",
+      "key": "claims-adjuster",
+      "role": "Claims Adjuster",
+      "characteristics": [
+        6,
+        7,
+        8
+      ],
+      "primary": {
+        "label": "Cargo claims",
+        "scope": "Inspecting losses, reconciling records, and negotiating settlements."
+      },
+      "icon": "investigate.svg",
+      "gear": [
+        "inspection-camera",
+        "claim-forms"
+      ],
+      "versions": [
+        {
+          "title": "Claims Clerk",
+          "cue": "The clerk needs a photo of a dent that appears on the delivery receipt but nowhere in the file."
+        },
+        {
+          "title": "Cargo Assessor",
+          "cue": "The assessor needs to interview the only driver who handled a consignment before both merchants signed for it."
+        },
+        {
+          "title": "Senior Adjuster",
+          "cue": "The senior adjuster is trying to settle several small claims before a stranded freighter leaves port on another route."
+        }
+      ]
+    },
+    {
+      "folder": "trade-and-service",
+      "key": "passenger-steward",
+      "role": "Passenger Steward",
+      "characteristics": [
+        7,
+        8,
+        7
+      ],
+      "primary": {
+        "label": "Passenger service",
+        "scope": "Berth disputes, passenger welfare, and muster procedures."
+      },
+      "icon": "liaison.svg",
+      "gear": [
+        "service-kit",
+        "passenger-manifest"
+      ],
+      "versions": [
+        {
+          "title": "Cabin Hand",
+          "cue": "The cabin hand asks for help returning luggage delivered to the wrong stateroom."
+        },
+        {
+          "title": "Passenger Steward",
+          "cue": "The steward needs two groups with the same berth reservation to agree on who takes the later departure."
+        },
+        {
+          "title": "Chief Steward",
+          "cue": "The chief steward is rearranging a full manifest to let a family travel together after a cabin fails inspection."
+        }
+      ]
+    }
+  ]
+}

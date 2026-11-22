@@ -1,0 +1,161 @@
+<div class="tc-sheet">
+  <header class="tc-profile">
+    <img class="tc-portrait" src="{{actor.img}}" alt="">
+    <div class="tc-identity">
+      <h1>{{actor.name}}</h1>
+      {{#if profile.role}}<p>{{profile.role}}</p>{{/if}}
+    </div>
+    <div class="tc-profile-actions">
+      {{#if level}}<span class="tc-level">{{level}}</span>{{/if}}
+      {{#if editable}}
+        <button type="button" class="tc-icon" data-action="editDetails" title="{{localize 'TRIVIAL.editDetails'}}" aria-label="{{localize 'TRIVIAL.editDetails'}}">
+          <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+        </button>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if profile.cue}}<p class="tc-cue">{{profile.cue}}</p>{{/if}}
+
+  <section class="tc-block">
+    <div class="tc-heading">
+      <h2>{{localize "TRIVIAL.characteristics"}}</h2>
+      <div class="tc-heading-actions">
+        <span class="tc-hits">{{localize "TRIVIAL.hits"}} <strong>{{hits.value}}/{{hits.max}}</strong></span>
+        {{#if editable}}
+          {{#if hasWounds}}
+            <button type="button" data-action="heal">{{localize "TRIVIAL.heal"}}</button>
+          {{/if}}
+        {{/if}}
+      </div>
+    </div>
+    <div class="tc-characteristics">
+      {{#each characteristics}}
+        <div class="tc-stat">
+          <div class="tc-stat-heading">
+            {{#if ../canRoll}}
+              <button type="button" class="tc-stat-roll" data-action="characteristicCheck" data-stat="{{key}}" title="{{rollLabel}}" aria-label="{{rollLabel}}">
+                <i class="fa-solid fa-dice" aria-hidden="true"></i> {{short}}
+              </button>
+            {{else}}
+              <strong>{{short}}</strong>
+            {{/if}}
+            {{#if ../editable}}
+              <button type="button" class="tc-icon" data-action="editCharacteristic" data-stat="{{key}}" title="{{editLabel}}" aria-label="{{editLabel}}">
+                <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+              </button>
+            {{/if}}
+          </div>
+          <p class="tc-score">{{current}} <small>/ {{value}}</small></p>
+          {{#if damage}}<p class="tc-wounds">{{localize "TRIVIAL.wounds"}} {{damage}}</p>{{/if}}
+        </div>
+      {{/each}}
+    </div>
+  </section>
+
+  <section class="tc-block">
+    <div class="tc-heading">
+      <h2>{{localize "TRIVIAL.areas"}}</h2>
+      {{#if editable}}
+        <button type="button" data-action="addArea"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{localize "TRIVIAL.addArea"}}</button>
+      {{/if}}
+    </div>
+    {{#if areas.length}}
+      <ul class="tc-list">
+        {{#each areas}}
+          <li class="tc-row">
+            <span class="tc-dm">{{signedDm}}</span>
+            <div class="tc-row-text">
+              <p><strong>{{label}}</strong>{{#if primary}} <span class="tc-primary">{{localize "TRIVIAL.primary"}}</span>{{/if}}</p>
+              {{#if scope}}<p class="tc-subtext">{{scope}}</p>{{/if}}
+            </div>
+            <div class="tc-row-actions">
+              {{#if ../canRoll}}
+                <button type="button" data-action="areaCheck" data-area-id="{{id}}" aria-label="{{localize 'TRIVIAL.rollArea' area=label}}">{{localize "TRIVIAL.rolls.roll"}}</button>
+              {{/if}}
+              {{#if ../editable}}
+                {{#unless primary}}
+                  <button type="button" class="tc-icon" data-action="setPrimary" data-area-id="{{id}}" title="{{localize 'TRIVIAL.setPrimary'}}" aria-label="{{localize 'TRIVIAL.setPrimary'}}">
+                    <i class="fa-regular fa-star" aria-hidden="true"></i>
+                  </button>
+                {{/unless}}
+                <button type="button" class="tc-icon" data-action="editArea" data-area-id="{{id}}" title="{{localize 'TRIVIAL.editArea'}}" aria-label="{{localize 'TRIVIAL.editArea'}}">
+                  <i class="fa-solid fa-pencil" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="tc-icon" data-action="removeArea" data-area-id="{{id}}" title="{{localize 'TRIVIAL.removeArea'}}" aria-label="{{localize 'TRIVIAL.removeArea'}}">
+                  <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                </button>
+              {{/if}}
+            </div>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="tc-subtext">{{localize "TRIVIAL.emptyAreas"}}</p>
+    {{/if}}
+    {{#if canRoll}}
+      <button type="button" class="tc-adjudicate" data-action="adjudicate">{{localize "TRIVIAL.rolls.adjudicate"}}</button>
+    {{/if}}
+  </section>
+
+  {{#if weapons.length}}
+    <section class="tc-block">
+      <div class="tc-heading"><h2>{{localize "TRIVIAL.weapons"}}</h2></div>
+      <ul class="tc-list">
+        {{#each weapons}}{{> tcGearRow item=this editable=../editable canRoll=../canRoll}}{{/each}}
+      </ul>
+    </section>
+  {{/if}}
+
+  <section class="tc-block">
+    <div class="tc-heading">
+      <h2>{{localize "TRIVIAL.equipment"}}</h2>
+      <span class="tc-hits">{{localize "TRIVIAL.protection"}} <strong>{{protection}}</strong></span>
+    </div>
+    {{#if equipment.length}}
+      <ul class="tc-list">
+        {{#each equipment}}{{> tcGearRow item=this editable=../editable canRoll=false}}{{/each}}
+      </ul>
+    {{else}}
+      {{#if editable}}<p class="tc-subtext">{{localize "TRIVIAL.dropGear"}}</p>{{/if}}
+    {{/if}}
+  </section>
+</div>
+
+{{#*inline "tcGearRow"}}
+  <li class="tc-row tc-gear{{#if editable}} draggable{{/if}}" data-item-id="{{item.id}}" {{#if editable}}draggable="true"{{/if}}>
+    <img class="tc-item-icon" src="{{item.img}}" alt="">
+    <div class="tc-row-text">
+      <p>
+        {{#if editable}}
+          <button type="button" class="tc-item-name" data-action="openGear" data-item-id="{{item.id}}">{{item.name}}</button>
+        {{else}}
+          <strong>{{item.name}}</strong>
+        {{/if}}
+        {{#if item.stack}}<span class="tc-subtext">×{{item.stack}}</span>{{/if}}
+      </p>
+      {{#if item.isArmor}}
+        <p class="tc-subtext">{{localize "TRIVIAL.protection"}} {{item.protection}} · {{#if item.worn}}{{localize "TRIVIAL.worn"}}{{else}}{{localize "TRIVIAL.carried"}}{{/if}}</p>
+      {{/if}}
+      {{#if item.damage}}<p class="tc-subtext">{{item.damage}}</p>{{/if}}
+    </div>
+    <div class="tc-row-actions">
+      {{#if canRoll}}
+        <button type="button" data-action="attack" data-item-id="{{item.id}}" aria-label="{{localize 'TRIVIAL.attackWith' weapon=item.name}}">{{localize "TRIVIAL.attack"}}</button>
+        {{#if item.damage}}
+          <button type="button" data-action="rollDamage" data-item-id="{{item.id}}" aria-label="{{localize 'TRIVIAL.damageWith' weapon=item.name}}">{{localize "TRIVIAL.damage"}}</button>
+        {{/if}}
+      {{/if}}
+      {{#if editable}}
+        {{#if item.isArmor}}
+          <button type="button" data-action="wearArmor" data-item-id="{{item.id}}" aria-pressed="{{#if item.worn}}true{{else}}false{{/if}}">
+            {{#if item.worn}}{{localize "TRIVIAL.takeOff"}}{{else}}{{localize "TRIVIAL.wear"}}{{/if}}
+          </button>
+        {{/if}}
+        <button type="button" class="tc-icon" data-action="removeGear" data-item-id="{{item.id}}" title="{{localize 'TRIVIAL.removeGear'}}" aria-label="{{localize 'TRIVIAL.removeGear'}}">
+          <i class="fa-solid fa-trash" aria-hidden="true"></i>
+        </button>
+      {{/if}}
+    </div>
+  </li>
+{{/inline}}

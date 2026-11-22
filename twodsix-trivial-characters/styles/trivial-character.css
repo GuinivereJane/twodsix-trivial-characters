@@ -1,0 +1,215 @@
+.trivial-character {
+  --tc-line: var(--color-border-light-tertiary);
+  --tc-muted: var(--color-text-secondary);
+  --tc-panel: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+  --tc-focus: var(--color-warm-2, currentColor);
+  min-width: min(320px, 100vw);
+}
+
+.trivial-character .window-content {
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+}
+
+.trivial-character .tc-sheet {
+  display: grid;
+  align-content: start;
+  gap: .75rem;
+}
+
+.trivial-character .tc-sheet :is(h1, h2, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.trivial-character .tc-profile {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+}
+
+.trivial-character .tc-portrait {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border: 1px solid var(--tc-line);
+  border-radius: .25rem;
+}
+
+.trivial-character .tc-identity h1 {
+  font-size: 1.15rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.trivial-character .tc-identity p {
+  color: var(--tc-muted);
+  overflow-wrap: anywhere;
+}
+
+.trivial-character :is(.tc-profile-actions, .tc-heading-actions, .tc-row-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .25rem;
+}
+
+.trivial-character .tc-level {
+  border: 1px solid var(--tc-line);
+  padding: .2rem .4rem;
+  border-radius: .25rem;
+  font-weight: 600;
+}
+
+.trivial-character .tc-sheet .tc-cue {
+  padding: .5rem .65rem;
+  background: var(--tc-panel);
+  border-inline-start: 2px solid var(--tc-line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.trivial-character .tc-block {
+  display: grid;
+  gap: .35rem;
+}
+
+.trivial-character .tc-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  padding-bottom: .2rem;
+  border-bottom: 1px solid var(--tc-line);
+}
+
+.trivial-character .tc-heading h2 {
+  font-size: .94rem;
+  line-height: 1.25;
+}
+
+.trivial-character .tc-hits {
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.trivial-character .tc-characteristics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+
+.trivial-character .tc-stat {
+  padding: .3rem .4rem;
+  border-radius: .25rem;
+  background: var(--tc-panel);
+}
+
+.trivial-character .tc-stat-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .8rem;
+}
+
+.trivial-character .tc-score {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trivial-character .tc-score small {
+  color: var(--tc-muted);
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.trivial-character :is(.tc-wounds, .tc-subtext, .tc-primary) {
+  color: var(--tc-muted);
+  font-size: .8rem;
+}
+
+.trivial-character .tc-wounds {
+  font-weight: 600;
+}
+
+.trivial-character .tc-list {
+  list-style: none;
+}
+
+.trivial-character .tc-row {
+  display: grid;
+  grid-template-columns: 1.55rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .4rem;
+  padding: .25rem 0;
+}
+
+.trivial-character .tc-row + .tc-row {
+  border-top: 1px solid var(--tc-line);
+}
+
+.trivial-character .tc-row-text {
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+.trivial-character .tc-dm {
+  display: grid;
+  place-items: center;
+  min-height: 1.5rem;
+  background: var(--tc-panel);
+  border-radius: .25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trivial-character .tc-item-icon {
+  display: block;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: .15rem;
+}
+
+.trivial-character .tc-sheet button {
+  width: auto;
+  min-height: 1.5rem;
+  padding: 0 .4rem;
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.1;
+}
+
+.trivial-character .tc-sheet button:focus-visible {
+  outline: 2px solid var(--tc-focus);
+  outline-offset: 1px;
+}
+
+.trivial-character .tc-sheet .tc-icon {
+  width: 1.65rem;
+  padding: 0;
+}
+
+.trivial-character .tc-adjudicate {
+  justify-self: start;
+}
+
+.trivial-character .tc-sheet .tc-item-name {
+  display: inline;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
