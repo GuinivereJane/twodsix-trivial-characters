@@ -2,6 +2,8 @@
 
 This Foundry VTT module adds a compact NPC sheet and an Actor compendium with 54 original characters. It targets Foundry VTT 14.370 and Twodsix 7.5.2.
 
+<img width="604" height="789" alt="image" src="https://github.com/user-attachments/assets/3d77a512-3be7-4a6f-b5c9-fc35f305d3cf" />
+
 ## Install and use
 
 1. In **Foundry Setup → Add-on Modules → Install Module**, paste the [manifest URL](https://github.com/GuinivereJane/twodsix-trivial-characters/releases/latest/download/module.json) and click **Install**.
