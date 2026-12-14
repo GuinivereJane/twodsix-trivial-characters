@@ -13,6 +13,12 @@ Click an **Area of Competence** to use its combined skill and characteristic DM.
 
 The pack’s L1, L2 and L3 labels represent the primary area’s +1, +2 and +3 ratings. The sheet supports independently rated secondary areas and ratings from +0 to +6.
 
+## Top-down tokens
+
+All 54 compendium actors have a transparent 512 × 512 WebP as their default token. The three levels of each occupation share one design. Character sheets keep their original icons.
+
+Fresh imports use the new artwork automatically. Updating the module leaves existing world actors and placed tokens unchanged. To keep your edits to a world actor, open **Prototype Token → Appearance** and select its matching image under `modules/twodsix-trivial-characters/assets/tokens/`.
+
 ## Build from source
 
 Run these commands in the project root with Node.js 22.13 or newer. The Foundry v14 server runs on Node 24.

@@ -51,6 +51,10 @@ function makeItem(stableId, catalogueKey, actorId, key, gear, index) {
   };
 }
 
+function roleTokenPath(role) {
+  return `assets/tokens/${role.key}.webp`;
+}
+
 function makeGenericActor(stableId, role, level, folderId, gearBook) {
   const catalogueKey = role.key + "-l" + level;
   const primaryAocId = stableId("aoc:" + role.key + ":primary");
@@ -69,6 +73,7 @@ function makeGenericActor(stableId, role, level, folderId, gearBook) {
     tokenName: title,
     folderId,
     icon: role.icon,
+    tokenImage: `modules/${sheetModuleId}/${roleTokenPath(role)}`,
     characteristics: role.characteristics,
     gear: role.gear.map(key => [key, gearBook[key]]),
     profile: {schemaVersion: 1, role: role.role, cue, primaryAocId, aocs, catalogueKey}
@@ -95,7 +100,7 @@ function makeActor(stableId, actor) {
     },
     prototypeToken: {
       name: tokenName,
-      texture: {src: img},
+      texture: {src: actor.tokenImage},
       actorLink: false,
       appendNumber: true,
       disposition: 0,
@@ -201,6 +206,12 @@ async function genericCatalogue(stableId) {
     readJson(join(root, "content", "gear.json"))
   ]);
   checkCatalogue(folders, roles, gearBook);
+  await Promise.all(roles.map(async role => {
+    assert.match(role.key, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, role.role);
+    const image = await readFile(join(root, sheetModuleId, roleTokenPath(role)));
+    assert.equal(image.toString("ascii", 0, 4), "RIFF", role.key + " token header");
+    assert.equal(image.toString("ascii", 8, 12), "WEBP", role.key + " token format");
+  }));
 
   const folderDocs = Object.entries(folders).map(([key, name], index) => makeFolder(stableId, key, name, index));
   const folderIds = new Map(Object.keys(folders).map((key, index) => [key, folderDocs[index]._id]));
