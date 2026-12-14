@@ -34,6 +34,22 @@ test("preserve a beginner's +0 as a chosen area", () => {
   assert.equal(Object.hasOwn(resolveCheck({}).rollData, "aocDm"), false);
 });
 
+test("a natural only overrides a contradictory outcome when the rule is enabled", () => {
+  assert.deepEqual(getCheckOutcome(4, 4, 2), { effect: -1, success: false });
+  assert.deepEqual(getCheckOutcome(13, 14, 12), { effect: 0, success: true });
+  assert.deepEqual(getCheckOutcome(4, 4), { effect: 0, success: true });
+  assert.deepEqual(getCheckOutcome(13, 14), { effect: -1, success: false });
+  assert.deepEqual(getCheckOutcome(3, 8, 2), { effect: -5, success: false });
+  assert.deepEqual(getCheckOutcome(15, 8, 12), { effect: 7, success: true });
+});
+
+test("use the Light and Deluxe table entries without inferring target from modifier", () => {
+  const light = resolveCheck({ average: { target: 6, mod: 0 }, difficulty: { target: 8, mod: -2 }, asTarget: false, aocDm: 1 });
+  assert.equal(light.effect, 0);
+  const deluxe = resolveCheck({ difficulty: { target: 10, mod: -1 }, asTarget: true, aocDm: 2 });
+  assert.equal(deluxe.effect, -1);
+});
+
 test("apply difficulty in the configured mode exactly once", () => {
   const targetMode = resolveCheck({ difficulty: difficult, asTarget: true, aocDm: 3 });
   assert.equal(targetMode.target, 10);
@@ -78,9 +94,11 @@ test("the damage button resolves only the originating token and carries its Effe
     getFlag: () => ({ sceneId: "scene", tokenId: "token", actorId: "actor", weaponId: "weapon", target: 8, messageMode: "gm" })
   };
   const globals = {
+    foundry: { utils: { isNewerVersion: (a, b) => a.localeCompare(b, "en", { numeric: true }) > 0 } },
     Hooks: { on: (_name, callback) => { render = callback; } },
     document: { createElement: () => ({ addEventListener: (_event, action) => { button.click = action; } }) },
     game: {
+      system: { version: "7.5.2" },
       actors: new Map([["actor", fallbackActor]]),
       scenes: new Map([["scene", { tokens }]]),
       messages: new Map([["message", message]]),
@@ -113,6 +131,26 @@ test("the damage button resolves only the originating token and carries its Effe
   assert.deepEqual(damage.mock.calls[1].arguments, ["gm", "", true, false, 2]);
   await rollWeaponDamage(sourceActor, "weapon");
   assert.deepEqual(damage.mock.calls[2].arguments, ["self", "", true, false, 0]);
+
+  addEffect = true;
+  for (const [version, bonus] of [["7.6.4", "2"], ["7.7.0", ""], ["7.7.3", ""], ["7.10.0", ""]]) {
+    game.system.version = version;
+    await button.click();
+    assert.deepEqual(damage.mock.calls.at(-1).arguments, ["gm", bonus, true, false, 2]);
+  }
+
+  // Chat can be reopened after the world's natural rule has changed.
+  const original = message.getFlag();
+  message.getFlag = () => ({ ...original, useNaturals: true });
+  message.rolls = [{ total: 8, dice: [{ total: 2 }] }];
+  button = undefined;
+  render(message, html);
+  assert.equal(button, undefined);
+  message.getFlag = () => ({ ...original, useNaturals: true, target: 14 });
+  message.rolls = [{ total: 13, dice: [{ total: 12 }] }];
+  render(message, html);
+  await button.click();
+  assert.deepEqual(damage.mock.calls.at(-1).arguments, ["gm", "", true, false, 0]);
 
   button = undefined;
   tokens.delete("token");

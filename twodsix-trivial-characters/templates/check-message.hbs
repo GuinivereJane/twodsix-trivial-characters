@@ -8,5 +8,6 @@
   <p>{{localize "TRIVIAL.rolls.situation"}} {{situationalDm}}</p>
   <p>{{difficulty}}{{#if difficultyDm}} ({{difficultyDm}}){{/if}} · {{localize "TRIVIAL.rolls.target"}} {{target}}+</p>
   {{{rollHTML}}}
+  {{#if naturalOverride}}<p>{{localize "TRIVIAL.rolls.naturalOverride" total=naturalOverride}}</p>{{/if}}
   <p><strong>{{#if success}}{{localize "TRIVIAL.rolls.success"}}{{else}}{{localize "TRIVIAL.rolls.failure"}}{{/if}}</strong> · {{localize "TRIVIAL.rolls.effect"}} {{effect}}</p>
 </section>

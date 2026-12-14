@@ -33,7 +33,7 @@
       {{#each characteristics}}
         <div class="tc-stat">
           <div class="tc-stat-heading">
-            {{#if ../canRoll}}
+            {{#if canRoll}}
               <button type="button" class="tc-stat-roll" data-action="characteristicCheck" data-stat="{{key}}" title="{{rollLabel}}" aria-label="{{rollLabel}}">
                 <i class="fa-solid fa-dice" aria-hidden="true"></i> {{short}}
               </button>
@@ -47,7 +47,7 @@
             {{/if}}
           </div>
           <p class="tc-score">{{current}} <small>/ {{value}}</small></p>
-          {{#if damage}}<p class="tc-wounds">{{localize "TRIVIAL.wounds"}} {{damage}}</p>{{/if}}
+          {{#if showWounds}}<p class="tc-wounds">{{localize "TRIVIAL.wounds"}} {{damage}}</p>{{/if}}
         </div>
       {{/each}}
     </div>
@@ -110,7 +110,7 @@
   <section class="tc-block">
     <div class="tc-heading">
       <h2>{{localize "TRIVIAL.equipment"}}</h2>
-      <span class="tc-hits">{{localize "TRIVIAL.protection"}} <strong>{{protection}}</strong></span>
+      {{#if showTotalProtection}}<span class="tc-hits">{{localize "TRIVIAL.protection"}} <strong>{{protection}}</strong></span>{{/if}}
     </div>
     {{#if equipment.length}}
       <ul class="tc-list">
@@ -135,7 +135,7 @@
         {{#if item.stack}}<span class="tc-subtext">×{{item.stack}}</span>{{/if}}
       </p>
       {{#if item.isArmor}}
-        <p class="tc-subtext">{{localize "TRIVIAL.protection"}} {{item.protection}} · {{#if item.worn}}{{localize "TRIVIAL.worn"}}{{else}}{{localize "TRIVIAL.carried"}}{{/if}}</p>
+        <p class="tc-subtext">{{item.protection}} · {{#if item.worn}}{{localize "TRIVIAL.worn"}}{{else}}{{localize "TRIVIAL.carried"}}{{/if}}</p>
       {{/if}}
       {{#if item.damage}}<p class="tc-subtext">{{item.damage}}</p>{{/if}}
     </div>

@@ -2,9 +2,9 @@
   "id": "twodsix-trivial-characters",
   "title": "Trivial Characters for Twodsix",
   "description": "A compact sheet for minor NPCs and a compendium of 54 ready-to-use characters.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "manifest": "https://github.com/GuinivereJane/twodsix-trivial-characters/releases/latest/download/module.json",
-  "download": "https://github.com/GuinivereJane/twodsix-trivial-characters/releases/download/v1.0.1/Trivial-Characters-for-Twodsix-1.0.1.zip",
+  "download": "https://github.com/GuinivereJane/twodsix-trivial-characters/releases/download/v1.1.0/Trivial-Characters-for-Twodsix-1.1.0.zip",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370",
@@ -17,7 +17,7 @@
         "type": "system",
         "compatibility": {
           "minimum": "7.5.2",
-          "verified": "7.5.2"
+          "verified": "7.7.3"
         }
       }
     ]

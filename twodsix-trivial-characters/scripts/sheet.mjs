@@ -1,5 +1,6 @@
 import { MODULE_ID, PROFILE_KEY, PROFILE_SCHEMA_VERSION, getProfile } from "./profile.mjs";
 import { canRoll, rollCheck, rollWeaponDamage } from "./rolls.mjs";
+import { getCharacteristics } from "./characteristics.mjs";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -7,15 +8,25 @@ const { renderTemplate } = foundry.applications.handlebars;
 const PROFILE_PATH = `flags.${MODULE_ID}.${PROFILE_KEY}`;
 const TEMPLATE_DIR = `modules/${MODULE_ID}/templates`;
 const GEAR_TYPES = new Set(["weapon", "armor", "equipment", "augment", "computer", "consumable", "junk", "storage", "tool"]);
-const PHYSICAL = [
-  { key: "strength", short: "STR" },
-  { key: "dexterity", short: "DEX" },
-  { key: "endurance", short: "END" }
-];
 
 const localize = (key) => game.i18n.localize(`TRIVIAL.${key}`);
 const format = (key, data) => game.i18n.format(`TRIVIAL.${key}`, data);
 const signed = (value) => value < 0 ? String(value) : `+${value}`;
+
+function armorLabel(system, ruleset) {
+  if (ruleset === "CT") {
+    const label = CONFIG.TWODSIX.CT_ARMOR_TYPES[system.armorType];
+    if (!label || system.armorType === "nothing") return localize("noClassicArmor");
+    return `${game.i18n.localize(label)} · DM ${signed(system.armorDM)}`;
+  }
+  if (ruleset === "CU") {
+    const { value, protectionTypes } = system.secondaryArmor;
+    if (!value || !protectionTypes.length) return localize("noTypedArmor");
+    const types = protectionTypes.map(type => game.i18n.localize(CONFIG.TWODSIX.CU_DAMAGE_TYPES[type] ?? type));
+    return `${localize("protection")} ${value} · ${types.join(", ")}`;
+  }
+  return `${localize("protection")} ${system.armor}`;
+}
 
 async function promptFields(title, fields) {
   const content = await renderTemplate(`${TEMPLATE_DIR}/edit-fields.hbs`, {
@@ -79,14 +90,15 @@ export class TrivialCharacterSheet extends HandlebarsApplicationMixin(ActorSheet
       ...area, id, primary: profile.primaryAocId === id, signedDm: signed(area.dm)
     }));
     const primary = areas.find((area) => area.primary);
-    const characteristics = PHYSICAL.map(({ key, short }) => {
-      const { value, current, damage } = actor.system.characteristics[key];
-      return {
-        key, short, value, current, damage,
-        rollLabel: format("rollCharacteristic", { characteristic: short }),
-        editLabel: format("editCharacteristic", { characteristic: short })
-      };
-    });
+    const ruleset = game.settings.get("twodsix", "ruleset");
+    const mayRoll = canRoll(actor);
+    const characteristics = getCharacteristics(actor).map(stat => ({
+      ...stat,
+      canRoll: mayRoll && Boolean(stat.rollCode),
+      showWounds: stat.tracksDamage && stat.damage > 0,
+      rollLabel: format("rollCharacteristic", { characteristic: stat.short }),
+      editLabel: format(stat.tracksDamage ? "editCharacteristic" : "editScore", { characteristic: stat.short })
+    }));
     const gear = Array.from(actor.items)
       .filter((item) => GEAR_TYPES.has(item.type))
       .sort((left, right) => left.sort - right.sort)
@@ -98,16 +110,17 @@ export class TrivialCharacterSheet extends HandlebarsApplicationMixin(ActorSheet
         stack: item.system.quantity > 1 ? item.system.quantity : null,
         damage: item.type === "weapon" ? item.system.damage : null,
         isArmor: item.type === "armor",
-        protection: item.system.armor,
+        protection: item.type === "armor" ? armorLabel(item.system, ruleset) : null,
         worn: item.system.equipped === "equipped"
       }));
     return Object.assign(context, {
       actor, profile, areas, characteristics,
       level: primary ? format("level", { level: primary.dm }) : null,
       hits: actor.system.hits,
+      showTotalProtection: !["CT", "CU"].includes(ruleset),
       protection: actor.system.totalArmor ?? actor.system.primaryArmor?.value ?? 0,
-      hasWounds: characteristics.some((stat) => stat.damage > 0),
-      canRoll: canRoll(actor),
+      hasWounds: characteristics.some((stat) => stat.showWounds),
+      canRoll: mayRoll,
       weapons: gear.filter((item) => item.type === "weapon"),
       equipment: gear.filter((item) => item.type !== "weapon")
     });
@@ -236,22 +249,22 @@ export class TrivialCharacterSheet extends HandlebarsApplicationMixin(ActorSheet
 
   static async #editCharacteristic(_event, target) {
     if (!this.isEditable) return;
-    const stat = PHYSICAL.find((entry) => entry.key === target.dataset.stat);
+    const stat = getCharacteristics(this.actor).find((entry) => entry.key === target.dataset.stat);
     if (!stat) return;
     const { value, damage } = this.actor.system._source.characteristics[stat.key];
-    const result = await promptFields(format("editCharacteristic", { characteristic: stat.short }), [
-      { name: "value", label: localize("base"), value, number: true, min: 0, required: true },
-      { name: "damage", label: localize("wounds"), value: damage, number: true, min: 0, required: true }
-    ]);
+    const fields = [{ name: "value", label: localize("base"), value, number: true, min: 0, required: true }];
+    if (stat.tracksDamage) fields.push({ name: "damage", label: localize("wounds"), value: damage, number: true, min: 0, required: true });
+    const title = format(stat.tracksDamage ? "editCharacteristic" : "editScore", { characteristic: stat.short });
+    const result = await promptFields(title, fields);
     if (!result || !this.isEditable) return;
-    if ([result.value, result.damage].some((n) => !Number.isInteger(n) || n < 0)) {
+    if (fields.some(({ name }) => !Number.isInteger(result[name]) || result[name] < 0)) {
       ui.notifications.warn(localize("invalidCharacteristics"));
       return;
     }
     const path = `system.characteristics.${stat.key}`;
     const changes = {};
     if (result.value !== value) changes[`${path}.value`] = result.value;
-    if (result.damage !== damage) changes[`${path}.damage`] = result.damage;
+    if (stat.tracksDamage && result.damage !== damage) changes[`${path}.damage`] = result.damage;
     if (Object.keys(changes).length) await this.actor.update(changes);
   }
 
@@ -266,9 +279,9 @@ export class TrivialCharacterSheet extends HandlebarsApplicationMixin(ActorSheet
 
   static #characteristicCheck(_event, target) {
     if (!canRoll(this.actor)) return;
-    const stat = PHYSICAL.find((entry) => entry.key === target.dataset.stat);
-    if (!stat) return;
-    return this.actor.characteristicRoll({ rollModifiers: { characteristic: stat.short } }, true);
+    const stat = getCharacteristics(this.actor).find((entry) => entry.key === target.dataset.stat);
+    if (!stat?.rollCode) return;
+    return this.actor.characteristicRoll({ rollModifiers: { characteristic: stat.rollCode } }, true);
   }
 
   static #areaCheck(_event, target) {

@@ -53,8 +53,16 @@ export function getCheckTerms({ difficulty, average, asTarget, aocDm, situationa
   return { formula, rollData, preview, target, difficultyDm };
 }
 
-export function getCheckOutcome(total, target) {
-  return { effect: total - target, success: total >= target };
+// Only supply the unmodified dice total when the world's natural rule is active.
+export function getCheckOutcome(total, target, naturalTotal) {
+  let effect = total - target;
+  if (naturalTotal === 12 && effect < 0) effect = 0;
+  if (naturalTotal === 2 && effect >= 0) effect = -1;
+  return { effect, success: effect >= 0 };
+}
+
+function rollOutcome(roll, target, useNaturals) {
+  return getCheckOutcome(roll.total, target, useNaturals ? roll.dice[0]?.total : undefined);
 }
 
 function describeDifficulty(key, difficulty, asTarget) {
@@ -154,8 +162,9 @@ export async function rollCheck(actor, { aocId = null, weaponId = null } = {}) {
   }
 
   const messageMode = game.settings.get("core", "messageMode");
+  const useNaturals = game.settings.get("twodsix", "criticalNaturalAffectsEffect");
   const roll = await new Roll(check.formula, check.rollData).evaluate({ allowInteractive: messageMode !== "blind" });
-  const { effect, success } = getCheckOutcome(roll.total, check.target);
+  const { effect, success } = rollOutcome(roll, check.target, useNaturals);
   const content = await foundry.applications.handlebars.renderTemplate(`${templatePath}/check-message.hbs`, {
     title,
     aoc: check.aoc?.label,
@@ -164,6 +173,7 @@ export async function rollCheck(actor, { aocId = null, weaponId = null } = {}) {
     difficultyDm: check.difficultyDm !== null ? signed(check.difficultyDm) : null,
     situationalDm: signed(check.situationalDm),
     target: check.target,
+    naturalOverride: effect !== roll.total - check.target ? roll.dice[0].total : null,
     effect: signed(effect),
     success,
     rollHTML: await roll.render()
@@ -172,7 +182,7 @@ export async function rollCheck(actor, { aocId = null, weaponId = null } = {}) {
     ? ChatMessage.getSpeaker({ token: actor.token })
     : { actor: actor.id, alias: actor.name };
   const flags = weaponId && success
-    ? { [MODULE_ID]: { attack: { ...source, weaponId, target: check.target, messageMode } } }
+    ? { [MODULE_ID]: { attack: { ...source, weaponId, target: check.target, messageMode, useNaturals } } }
     : {};
   // Foundry evaluates inline rolls in chat content before saving the message.
   // Keep player-entered AOC and weapon names visible as text.
@@ -192,9 +202,10 @@ function getAttackDamage(message) {
   if (!attack) return null;
   const actor = getSourceActor(attack);
   const weapon = getWeapon(actor, attack.weaponId);
-  const total = message.rolls[0]?.total;
-  if (!canRoll(actor) || !weapon || !Number.isFinite(total) || !Number.isFinite(attack.target)) return null;
-  const { effect, success } = getCheckOutcome(total, attack.target);
+  const roll = message.rolls[0];
+  if (!canRoll(actor) || !weapon || !Number.isFinite(roll?.total) || !Number.isFinite(attack.target)) return null;
+  // Replay the rule used for this card, including older cards without the flag.
+  const { effect, success } = rollOutcome(roll, attack.target, attack.useNaturals);
   if (!success) return null;
   return { weapon, effect };
 }
@@ -226,7 +237,9 @@ export function registerRollHooks() {
       if (!damage) return ui.notifications.warn(localize("unavailable"));
       const { weapon, effect } = damage;
       const messageMode = getDamageMessageMode(fresh);
-      const bonusDamage = game.settings.get("twodsix", "addEffectToDamage") ? String(effect) : "";
+      // Twodsix 7.7.0 moved the Effect bonus from the caller into rollDamage.
+      const legacy = foundry.utils.isNewerVersion("7.7.0", game.system.version);
+      const bonusDamage = legacy && game.settings.get("twodsix", "addEffectToDamage") ? String(effect) : "";
       pendingDamage.add(message.id);
       button.disabled = true;
       try {
